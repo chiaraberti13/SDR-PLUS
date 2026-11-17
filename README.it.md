@@ -639,3 +639,12 @@ Per modifiche al codice, apri invece una feature request.
 <p align="center">
   <sub>Creato originariamente da <a href="https://github.com/AlexandreRouma">Alexandre Rouma</a> · Questo fork è mantenuto da <a href="https://github.com/chiaraberti13">chiaraberti13</a></sub>
 </p>
+
+## Comunità e collaborazione
+
+- [Come contribuire](CONTRIBUTING.md)
+- [Codice di condotta](CODE_OF_CONDUCT.md)
+- [Segnalazioni di sicurezza](SECURITY.md)
+- [Accessibilità e limiti delle verifiche](ACCESSIBILITY.md)
+- [Segnalare un problema o proporre un miglioramento](https://github.com/chiaraberti13/SDR-PLUS/issues/new/choose)
+- [Licenza del progetto](LICENSE)

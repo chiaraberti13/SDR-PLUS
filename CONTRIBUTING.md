@@ -14,7 +14,9 @@ This repository covers a maintained fork of SDR++ that preserves upstream functi
 
 ### Setup
 ```bash
-git clone https://github.com/chiaraberti13/SDR-PLUS.git\ncd SDR-PLUS\nmkdir -p build && cd build\ncmake ..
+git clone https://github.com/chiaraberti13/SDR-PLUS.git
+cd SDR-PLUS
+cmake -S . -B build
 ```
 
 ### Checks
@@ -41,7 +43,9 @@ Questo repository riguarda a maintained fork of SDR++ that preserves upstream fu
 
 ### Setup
 ```bash
-git clone https://github.com/chiaraberti13/SDR-PLUS.git\ncd SDR-PLUS\nmkdir -p build && cd build\ncmake ..
+git clone https://github.com/chiaraberti13/SDR-PLUS.git
+cd SDR-PLUS
+cmake -S . -B build
 ```
 
 ### Controlli
@@ -55,3 +59,13 @@ Rendi esplicite le modifiche di piattaforma/build, valida gli input esterni, usa
 
 ### Pull request
 Descrivi cosa cambia, perché, piattaforme/hardware interessati, test, impatto sicurezza/privacy, relazione con upstream e rollback. Si applica `CODE_OF_CONDUCT.md`.
+
+## Segnalazioni e verifica dei contributi
+
+Fork SDR++ con integrazione hardware RFNM.
+
+Usa i [modelli di segnalazione](https://github.com/chiaraberti13/SDR-PLUS/issues/new/choose) per bug, miglioramenti e barriere di accessibilità. Prima di aprire una nuova segnalazione verifica se ne esiste già una equivalente. Contesto utile: Sistema operativo, versione di Qt o dipendenze GUI, dispositivo SDR, modulo e configurazione.
+
+Per le modifiche, compila il modello di pull request e indica verifiche eseguite, esito e verifiche non eseguite con il motivo. Mantieni le istruzioni specifiche di questo progetto e la parità delle lingue già disponibili. Non allegare dati di produzione, credenziali o dati personali; usa esempi sintetici.
+
+Consulta [il codice di condotta](CODE_OF_CONDUCT.md), [la policy di sicurezza](SECURITY.md) e [le indicazioni di accessibilità](ACCESSIBILITY.md). Le vulnerabilità seguono esclusivamente il percorso descritto nella policy di sicurezza.
