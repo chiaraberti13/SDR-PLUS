@@ -54,6 +54,7 @@ leggero e semplice da usare.
 
 ## Indice rapido
 
+- [Diagramma dell’architettura](#-diagramma-dellarchitettura)
 - **[Funzionalità](#funzionalità)** — Cosa offre SDR++ appena installato.
 - **[Installazione](#installazione)** — Build nightly e installer per Windows, Linux,
   MacOS e BSD.
@@ -84,6 +85,28 @@ distribuita come plugin, che puoi abilitare, disabilitare o scrivere tu stesso.
 - Aggiornamento completo del waterfall quando possibile, per rendere la navigazione tra
   i segnali più semplice e piacevole
 - Design modulare (scrivi facilmente i tuoi plugin)
+
+## 🗺️ Diagramma dell’architettura
+
+```mermaid
+flowchart TD
+    accTitle: Architettura di SDR-PLUS
+    accDescr: I plugin sorgente inviano i campioni I/Q al nucleo di SDR++. Lo stesso ingresso alimenta la vista a cascata e i canali sintonizzati. Il decoder radio invia l’audio demodulato al plugin di uscita selezionato.
+    hw["SDR hardware · RFNM, RTL-SDR"] --> srcmod["Plugin sorgente"]
+    file["Registrazione I/Q"] --> srcmod
+    srcmod --> dsp["Front-end I/Q di SDR++"]
+    dsp --> fft["Spettro e vista a cascata"]
+    dsp --> vfo["Canali sintonizzati · VFO"]
+    vfo --> radio["Decoder radio"]
+    radio --> sink["Uscita audio o di rete"]
+
+    classDef core fill:#23313a,stroke:#7193a7,color:#f4f7f8;
+    classDef output fill:#2b3035,stroke:#8b959e,color:#f4f7f8;
+    class dsp,vfo,radio core;
+    class fft,sink output;
+```
+
+I plugin sorgente inviano i campioni I/Q al nucleo di SDR++. Lo stesso ingresso alimenta la vista a cascata e i canali sintonizzati. Il decoder radio invia l’audio demodulato al plugin di uscita selezionato.
 
 ## Installazione
 

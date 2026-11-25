@@ -18,6 +18,7 @@
 
 ## Quick Navigation
 
+- [Architecture Diagram](#-architecture-diagram)
 - **[Features](#features)** — What SDR++ does out of the box.
 - **[Installing](#installing)** — Nightly builds and platform-specific installers for
   Windows, Linux, MacOS and BSD.
@@ -48,6 +49,28 @@ can enable, disable or write yourself.
 - Cross-platform (Windows, Linux, MacOS and BSD)
 - Full waterfall update when possible. Makes browsing signals easier and more pleasant
 - Modular design (easily write your own plugins)
+
+## 🗺️ Architecture Diagram
+
+```mermaid
+flowchart TD
+    accTitle: Architecture of SDR-PLUS
+    accDescr: Source plugins deliver I/Q samples to the SDR++ core. The same input feeds the waterfall and tuned channels. The radio decoder sends demodulated audio to the selected output plugin.
+    hw["SDR hardware · RFNM, RTL-SDR"] --> srcmod["Source plugins"]
+    file["I/Q recording"] --> srcmod
+    srcmod --> dsp["SDR++ I/Q front end"]
+    dsp --> fft["Spectrum and waterfall"]
+    dsp --> vfo["Tuned channels · VFO"]
+    vfo --> radio["Radio decoder"]
+    radio --> sink["Audio or network output"]
+
+    classDef core fill:#23313a,stroke:#7193a7,color:#f4f7f8;
+    classDef output fill:#2b3035,stroke:#8b959e,color:#f4f7f8;
+    class dsp,vfo,radio core;
+    class fft,sink output;
+```
+
+Source plugins deliver I/Q samples to the SDR++ core. The same input feeds the waterfall and tuned channels. The radio decoder sends demodulated audio to the selected output plugin.
 
 ## Installing
 
